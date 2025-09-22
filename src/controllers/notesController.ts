@@ -40,7 +40,7 @@ export const listNotes = async (req: Request, res: Response) => {
   }
 
   const notes = await prisma.caseNote.findMany({ where, orderBy: { createdAt: 'desc' }, include: { participant: true } });
-  const processed = notes.map(n => {
+  const processed = notes.map((n: any) => {
     if (user.roles.includes('viewer')) {
       return { id: n.id, participantId: n.participantId, summary: n.summary, createdAt: n.createdAt, createdBy: n.createdBy, participant: redactPII(n.participant) };
     }

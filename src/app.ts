@@ -1,7 +1,6 @@
 import express from 'express';
 import bodyParser from 'body-parser';
 import routes from './routes';
-import { simulateJwt } from './middleware/simulateJwt';
 import pino from 'pino';
 import pinoHttp from 'pino-http';
 
@@ -12,7 +11,7 @@ export const createApp = () => {
   app.use(bodyParser.json());
   app.use(pinoHttp());
 
-  app.use(simulateJwt);
+  // Remove the global JWT middleware since it's now applied per route
 
   app.get('/health', (_req, res) => res.json({ ok: true }));
   app.use('/api', routes);
